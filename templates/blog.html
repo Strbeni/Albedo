@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Lora:ital,wght@0,400..700;1,400..700&family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{url_for('static', filename='blog.css')}}">
+        <title>ALBEDO - Virtual Trial Room</title>    
+        <style>
+            :root {
+                --primary-pink: #ffffff;
+                --text-dark: #3e3e3e;
+                --text-light: #000000;
+                --accent: #adadad;
+                --border: #ddd;
+                --background: #fff;
+            }
+            
+            body {
+                font-family: 'Inter', sans-serif;
+                margin: 0;
+                padding: 0;
+                background-color: var(--primary-pink);
+            }
+            
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 1rem;
+            }
+            
+            .product-container {
+                display: flex;
+                flex-direction: column;
+                padding: 2rem 0;
+            }
+            
+            @media (min-width: 768px) {
+                .product-container {
+                    flex-direction: row;
+                    gap: 2rem;
+                }
+            }
+            
+            /* Product Gallery */
+            .product-gallery {
+                flex: 1;
+                display: flex;
+                gap: 1rem;
+            }
+            
+            .thumbnails {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .thumbnail {
+                width: 80px;
+                height: 100px;
+                border: 1px solid var(--border);
+                cursor: pointer;
+                overflow: hidden;
+            }
+            
+            .thumbnail img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            
+            .thumbnail.active {
+                border: 2px solid var(--accent);
+            }
+            
+            .main-image {
+                flex: 1;
+                max-width: 400px;
+                border: 1px solid var(--border);
+                overflow: hidden;
+            }
+            
+            .main-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            
+            /* Product Info */
+            .product-info {
+                flex: 1;
+                padding: 0 1rem;
+            }
+            
+            .product-tags {
+                display: flex;
+                gap: 0.5rem;
+                margin-bottom: 0.5rem;
+                color: #4040ff;
+                font-weight: 600;
+                font-size: 0.8rem;
+            }
+            
+            .product-tags span:not(:last-child)::after {
+                content: "/";
+                margin-left: 0.5rem;
+            }
+            
+            .product-title {
+                font-size: 2rem;
+                font-weight: 700;
+                margin: 0.5rem 0;
+                color: var(--text-dark);
+            }
+            
+            .product-subtitle {
+                font-size: 1rem;
+                color: var(--text-dark);
+                margin-bottom: 1rem;
+            }
+            
+            .product-rating {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .rating-stars {
+                display: flex;
+                align-items: center;
+                font-weight: 600;
+                font-size: 1.2rem;
+            }
+            
+            .rating-count {
+                color: var(--text-light);
+                font-size: 0.9rem;
+            }
+            
+            .product-price {
+                font-size: 1.8rem;
+                font-weight: 700;
+                margin: 1rem 0;
+            }
+            
+            .price-note {
+                font-size: 0.8rem;
+                color: var(--text-light);
+                margin-bottom: 1.5rem;
+            }
+            
+            .store-info {
+                margin: 1.5rem 0;
+            }
+            
+            .store-title {
+                font-size: 1rem;
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+            }
+            
+            .store-logo {
+                max-width: 150px;
+                margin-bottom: 1.5rem;
+            }
+            
+            .product-actions {
+                display: flex;
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+            
+            .btn {
+                padding: 0.75rem 1.5rem;
+                border: none;
+                border-radius: 4px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            
+            .btn-primary {
+                background-color: black;
+                color: white;
+                flex: 1;
+            }
+            
+            .btn-secondary {
+                background-color: white;
+                color: black;
+                border: 1px solid black;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            
+            .btn:hover {
+                opacity: 0.9;
+            }
+            
+            /* Related Products */
+            .related-products {
+                margin-top: 3rem;
+            }
+            
+            .related-title {
+                background-color: black;
+                color: white;
+                padding: 1rem;
+                text-align: center;
+                font-size: 1.2rem;
+                font-weight: 600;
+                margin-bottom: 1.5rem;
+            }
+            
+            .products-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .product-card {
+                background-color: white;
+                border-radius: 4px;
+                overflow: hidden;
+            }
+            
+            .product-card-image {
+                height: 250px;
+                overflow: hidden;
+            }
+            
+            .product-card-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            
+            .product-card-info {
+                padding: 1rem;
+            }
+            
+            .product-card-store {
+                font-size: 0.8rem;
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+            }
+            
+            .product-card-title {
+                font-size: 0.9rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .product-card-price {
+                font-weight: 600;
+            }
+            
+            /* Dark theme support */
+            body.dark-theme {
+                --primary-pink: #2a2a2a;
+                --text-dark: #f5f5f5;
+                --text-light: #aaa;
+                --border: #444;
+                --background: #333;
+            }
+            
+            body.dark-theme .product-card {
+                background-color: #333;
+            }
+            
+            body.dark-theme .btn-secondary {
+                background-color: #444;
+                color: white;
+                border-color: #666;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- Navbar -->
+            <header class="navbar">
+                <h1 class="logo"><a href="{{url_for('mainPage')}}">ALBEDO</a></h1>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="{{ url_for('mainPage')}}">Dashboard</a></li>
+                        <li><a href="{{ url_for('shopPage')}}">Shop</a></li>
+                        <li><a href="{{ url_for('albedoPage')}}">Albedo</a></li>
+                        <li><a href="{{ url_for('blogPage')}}">Usage</a></li>
+                        <li><a href="{{ url_for('styleAi')}}">StyleAi</a></li>
+                        <div class="search-container">
+                            <input type="search" placeholder="Search" class="search-input">
+                            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </div>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </header>
+            
+            <div class="main">
+                <!-- Product Detail Section -->
+                <div class="product-container">
+                    <!-- Product Gallery -->
+                    <div class="product-gallery">
+                        <div class="thumbnails">
+                            <div class="thumbnail active" onclick="updateMainImage(this, 'https://i.ibb.co/yFF8St8D/cloth-605e1e8b70074364ba36afbc4084e87f.jpg')">
+                                <img src="https://i.ibb.co/yFF8St8D/cloth-605e1e8b70074364ba36afbc4084e87f.jpg" alt="Product thumbnail 1" id="thumb1">
+                            </div>
+                            <div class="thumbnail" onclick="updateMainImage(this, 'https://m.media-amazon.com/images/I/81YY9nI7-4L._SY741_.jpg')">
+                                <img src="https://m.media-amazon.com/images/I/81YY9nI7-4L._SY741_.jpg" alt="Product thumbnail 2" id="thumb2">
+                            </div>
+                            <div class="thumbnail" onclick="updateMainImage(this, 'https://m.media-amazon.com/images/I/818Q1pLtAEL._SY741_.jpg')">
+                                <img src="https://m.media-amazon.com/images/I/818Q1pLtAEL._SY741_.jpg" alt="Product thumbnail 3" id="thumb3">
+                            </div>
+                        </div>
+                        <div class="main-image">
+                            <img src="https://i.ibb.co/yFF8St8D/cloth-605e1e8b70074364ba36afbc4084e87f.jpg" alt="ALBEDO SOLID BROWN MEN UTILITY SHIRT" id="mainImage">
+                        </div>
+                    </div>
+                    
+                    <!-- Product Info -->
+                    <div class="product-info">
+                        <div class="product-tags">
+                            <span>BESTSELLER</span>
+                            <span>ACCESSORIES</span>
+                            <span>EXPRESS SHIPPING</span>
+                        </div>
+                        <h1 class="product-title">PRODUCT-TITLE</h1>
+                        <p class="product-subtitle">SOLID BROWN MEN UTILITY SHIRT</p>
+                        
+                        <div class="product-rating">
+                            <div class="rating-stars">
+                                4.4 <i class="fas fa-star" style="color: gold;"></i>
+                            </div>
+                            <div class="rating-count">• 34 RATINGS</div>
+                        </div>
+                        
+                        <div class="product-price">₹1299</div>
+                        <div class="price-note">MRP inclusive of all taxes</div>
+                        
+                        <div class="store-info">
+                            <div class="store-title">ABOUT THE STORE - NYKAA</div>
+                            <div class="store-logo">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2RVR9XR_KR0DYT0Jqg4CI8yPiR09cLC0Xaw&s" width="150px" alt="NYKAA ONTREND">
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-secondary" id="addToWardrobe">
+                            Try Now<span class="size-indicator">↗</span>
+                            </button>
+                            <button class="btn btn-primary" id="buyNow">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Related Products Section -->
+                <div class="related-products">
+                    <div class="related-title">MORE FROM THE NYKAA STORE</div>
+                    <div class="products-grid">
+                        <!-- Product 1 -->
+                        <div class="product-card">
+                            <div class="product-card-image">
+                                <img src="https://i.ibb.co/yFF8St8D/cloth-605e1e8b70074364ba36afbc4084e87f.jpg" alt="MEN RIBBED BROWN SHIRT">
+                            </div>
+                            <div class="product-card-info">
+                                <div class="product-card-store">NYKAA STORE</div>
+                                <div class="product-card-title">MEN RIBBED BROWN SHIRT</div>
+                                <div class="product-card-price">₹1499</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 2 -->
+                        <div class="product-card">
+                            <div class="product-card-image">
+                                <img src="https://m.media-amazon.com/images/I/81YY9nI7-4L._SY741_.jpg" alt="MEN RIBBED BROWN SHIRT">
+                            </div>
+                            <div class="product-card-info">
+                                <div class="product-card-store">NYKAA STORE</div>
+                                <div class="product-card-title">MEN RIBBED BROWN SHIRT</div>
+                                <div class="product-card-price">₹1499</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 3 -->
+                        <div class="product-card">
+                            <div class="product-card-image">
+                                <img src="https://m.media-amazon.com/images/I/818Q1pLtAEL._SY741_.jpg" alt="WOMEN WHITE REGULAR FIT">
+                            </div>
+                            <div class="product-card-info">
+                                <div class="product-card-store">NYKAA STORE</div>
+                                <div class="product-card-title">WOMEN WHITE REGULAR FIT</div>
+                                <div class="product-card-price">₹1499</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer fade-in">
+                <p>© 2025 ALBEDO. All rights reserved. | Designed with ❤️ by ALBEDO Team</p>
+            </div>
+        </div>
+
+        <script>
+            // Theme toggle functionality
+            function toggleTheme() {
+                document.body.classList.toggle('dark-theme');
+                const themeIcon = document.querySelector('.theme-toggle i');
+                themeIcon.classList.toggle('fa-moon');
+                themeIcon.classList.toggle('fa-sun');
+            }
+
+            // Update main image when thumbnail is clicked
+            function updateMainImage(thumbnail, src) {
+                document.getElementById('mainImage').src = src;
+                // Remove active class from all thumbnails
+                document.querySelectorAll('.thumbnail').forEach(thumb => {
+                    thumb.classList.remove('active');
+                });
+                // Add active class to clicked thumbnail
+                thumbnail.classList.add('active');
+            }
+
+            // Buy Now button functionality
+            document.getElementById('buyNow').addEventListener('click', function() {
+                alert('Redirecting to checkout...');
+                // Add your checkout redirection logic here
+            });
+
+            // Add to Wardrobe button functionality (equivalent to Try Now)
+            document.getElementById('addToWardrobe').addEventListener('click', function() {
+                const mainImage = document.getElementById('mainImage').src;
+                // Store the selected product image
+                localStorage.setItem('tryOnImage', mainImage);
+                // Redirect to albedo page
+                window.location.href = "{{ url_for('albedoPage') }}";
+            });
+
+            // This function will be called when the albedo.html page loads
+            function loadTryOnImage() {
+                const tryOnImage = localStorage.getItem('tryOnImage');
+                if (tryOnImage) {
+                    const clothUpload = document.getElementById('clothUpload');
+                    if (clothUpload) {
+                        // Create a File object from the image URL
+                        fetch(tryOnImage)
+                            .then(res => res.blob())
+                            .then(blob => {
+                                const file = new File([blob], "try-on-image.jpg", { type: "image/jpeg" });
+                                
+                                // Create a FileList object
+                                const dataTransfer = new DataTransfer();
+                                dataTransfer.items.add(file);
+                                clothUpload.files = dataTransfer.files;
+
+                                // Trigger the change event
+                                const event = new Event('change', { bubbles: true });
+                                clothUpload.dispatchEvent(event);
+                            });
+                    }
+                }
+            }
+
+            // Call loadTryOnImage when the page loads
+            if (window.location.pathname === '/albedo') {
+                window.addEventListener('load', loadTryOnImage);
+            }
+        </script>
+    </body>
+</html>
+

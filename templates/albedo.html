@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+ <html lang="en">
+     <head>
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Lora:ital,wght@0,400..700;1,400..700&family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+    
+    <title>ALBEDO - Virtual Trial Room</title>    
+        <style>
+            /* Base Styles */
+            :root {
+                --primary-color: #464646; /* Changed to purple */
+                --background-light: #f4f4f4;
+                --background-dark: #1a1a1a;
+                --text-light: #333;
+                --text-dark: #f4f4f4;
+                --card-bg-light: #ffffff;
+                --card-bg-dark: #2d2d2d;
+                --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.1);
+                --shadow-dark: 0 4px 10px rgba(0, 0, 0, 0.3);
+            }
+    
+            body {
+                font-family: 'Inter', sans-serif;
+                margin: 0;
+                padding: 0;
+                background: url("./bach.jpg");
+                background-size: contain;
+                background-position: fixed;
+                /* background-color: var(--background-light); */
+                color: var(--text-light);
+                transition: background-color 0.5s, color 0.5s;
+            }
+    
+            body.dark-theme {
+                background-color: var(--background-dark);
+                color: var(--text-dark);
+            }
+    
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 20px;
+            }
+    
+            /* Navbar */
+            .navbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+                background-color: var(--card-bg-light);
+                border-radius: 12px;
+                box-shadow: var(--shadow-light);
+                transition: background-color 0.5s, box-shadow 0.5s;
+            }
+    
+            .dark-theme .navbar {
+                background-color: var(--card-bg-dark);
+                box-shadow: var(--shadow-dark);
+            }
+    
+            .logo {
+                font-size: 24px;
+                font-weight: bold;
+                color: var(--primary-color);
+            }
+    
+            .nav-links {
+                list-style: none;
+                display: flex;
+                gap: 20px;
+            }
+    
+            .nav-links a {
+                text-decoration: none;
+                color: inherit;
+                font-weight: 500;
+                transition: color 0.3s ease;
+            }
+    
+            .nav-links a:hover {
+                color: var(--primary-color);
+            }
+    
+            .theme-toggle {
+                background: none;
+                border: none;
+                cursor: pointer;
+                font-size: 24px;
+                color: inherit;
+            }
+    
+            /* Main Content */
+            .tit {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+                margin: 20px 0;
+                background-color: var(--card-bg-light);
+                border-radius: 12px;
+                box-shadow: var(--shadow-light);
+                transition: background-color 0.5s, box-shadow 0.5s;
+            }
+    
+            .dark-theme .tit {
+                background-color: var(--card-bg-dark);
+                box-shadow: var(--shadow-dark);
+            }
+    
+            .titlep {
+                text-align: center;
+                font-size: 2rem;
+                font-weight: bold;
+                color: inherit;
+            }
+    
+            .frm {
+                background-color: var(--card-bg-light);
+                border-radius: 12px;
+                padding: 20px;
+                margin-top: 20px;
+                box-shadow: var(--shadow-light);
+                transition: background-color 0.5s, box-shadow 0.5s;
+            }
+    
+            .dark-theme .frm {
+                background-color: var(--card-bg-dark);
+                box-shadow: var(--shadow-dark);
+            }
+    
+            .image-row {
+                display: flex;
+                gap: 20px;
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 2rem;
+                margin-top: 2rem;
+            }
+    
+            .image-container {
+                border: 2px dashed #bbb;
+                height: 350px;
+                width: 260px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                background-color: var(--card-bg-light);
+                font-weight: bold;
+                color: #555;
+                text-transform: uppercase;
+                border-radius: 8px;
+                position: relative;
+                transition: all 0.3s ease-in-out;
+                overflow: hidden;
+            }
+    
+            .dark-theme .image-container {
+                background-color: var(--card-bg-dark);
+                border-color: #555;
+            }
+    
+            .image-container:hover {
+                border-color: var(--primary-color);
+                transform: translateY(-5px);
+                box-shadow: 0 8px 20px rgba(106, 27, 154, 0.2); /* Changed to purple */
+            }
+    
+            .image-container input {
+                display: none;
+            }
+    
+            .upload-label {
+                position: absolute;
+                /* bottom: 15px; */
+                background: var(--primary-color);
+                color: white;
+                padding: 12px 12px;
+                border-radius: 5px;
+                font-size: 14px;
+                cursor: pointer;
+                width: 100%;
+                text-align: center;
+                transition: background 0.3s;
+                bottom: 0;
+            }
+    
+            .upload-label:hover {
+                background: #2d2d2d; /* Darker purple */
+            }
+    
+            .start-btn {
+                width: 60%;
+                max-width: 840px;
+                padding: 15px 0;
+                font-size: 18px;
+                font-weight: bold;
+                background: linear-gradient(135deg, #6d6b6d, #0a0a0a); /* Purple gradient */
+                color: white;
+                border: none;
+                cursor: pointer;
+                text-transform: uppercase;
+                text-align: center;
+                margin-bottom: 10px;
+                border-radius: 6px;
+                transition: all 1s;
+            }
+    
+            .start-btn:hover {
+                background: linear-gradient(135deg, #1e1e1e, #6c6c6c);
+                transform: scale(1.02);
+            }
+    
+            .result-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+    
+    
+            .samtext {
+                text-align: center;
+                margin-top: 10px;
+            }
+    
+            /* Footer */
+            .footer {
+                text-align: center;
+                padding: 20px;
+                margin-top: 40px;
+                background-color: var(--card-bg-light);
+                border-radius: 12px;
+                box-shadow: var(--shadow-light);
+                transition: background-color 0.5s, box-shadow 0.5s;
+            }
+    
+            .dark-theme .footer {
+                background-color: var(--card-bg-dark);
+                box-shadow: var(--shadow-dark);
+            }
+    
+            .footer p {
+                margin: 0;
+                font-size: 14px;
+                color: inherit;
+            }
+    
+            /* Animations */
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+    
+            .fade-in {
+                animation: fadeIn 1s ease-in-out;
+            }
+    
+            /* Responsive Design */
+            @media (max-width: 768px) {
+                .nav-links {
+                    display: none;
+                }
+    
+                .image-row {
+                    flex-direction: column;
+                }
+    
+                .image-container {
+                    width: 100%;
+                    max-width: 260px;
+                }
+            }        
+
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    /* background-color: #e0e0e0; */
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 10px;
+    position: relative;
+    }
+
+.progress-bar-fill {
+    
+    height: 100%;
+    background: linear-gradient(90deg, #76c7c0, #4aa3df);
+    width: 0%;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.progress-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.image-container {
+    position: relative;
+    width: 260px;
+    height: 350px;
+    border: 2px dashed #393434;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+}
+
+.upload-label {
+    position: absolute;
+    bottom: 0;
+    height: 25px;
+    background: #5a5a5a;
+    color: white;
+    padding: 10px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.samtext {
+    text-align: center;
+    color: #666;
+    margin-top: 10px;
+}   
+.timer {
+    font-size: 1.1rem;
+    font-weight: bold;
+    /* color: #4aa3df; */
+    font-family:  "Lora", serif;
+    font-style: italic;
+    text-align: center;
+    margin-top: 10px;
+    display: none; /* Initially hidden */
+}
+ .saveimage{
+    
+    position: absolute;
+                /* background: var(--primary-color); */
+                color: white;
+                /* padding: 8px 12px; */
+                border-radius: 5px;
+                font-size: 6px;
+                cursor: pointer;
+                /* width: 100%; */
+                text-align: center;
+                transition: background 0.3s;
+                top: 5px;
+                right: 5px;
+ }
+
+ .download-btn {
+    background-color: #343434; /* Green background */
+    color: white; /* White text */
+    padding: 10px 20px; /* Padding */
+    border: none; /* Remove border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    font-size: 8px; /* Increase font size */
+}
+
+.download-btn:hover {
+    background-color: #454545; /* Darker green background on hover */
+}
+*{
+    text-decoration: none;
+}
+
+.search-container {
+            /* position: relative; */
+            transform: translateY(-20%);
+            /* display: none; */
+        }
+        
+        .search-input {
+            padding: 0.5rem 2rem 0.5rem 1rem;
+            border: 1px solid #ccc;
+            /* transform: translate() */
+            border-radius: 0.375rem;
+            width: 200px;
+        }
+        
+        .search-icon {
+            /* position: absolute; */
+            right: 0.5rem;
+            top: 50%;
+            padding-left: 12px;
+            transform: translateY(40%);
+            color: #ccc;
+            cursor: pointer;
+        }
+        
+ </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navbar -->
+        <header class="navbar">
+            <a href="{{ url_for('mainPage')}}"><h1 class="logo">ALBEDO</h1></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('mainPage')}}">Dashboard</a></li>
+                    <li><a href="{{ url_for('shopPage')}}">Shop</a></li>
+                    <li><a href="{{ url_for('albedoPage')}}">Albedo</a></li>
+                    <li><a href="{{ url_for('blogPage')}}">Usage</a></li>
+                    <li><a href="{{ url_for('styleAi')}}">StyleAi</a></li>
+                    <div class="search-container">
+                        <input type="search" placeholder="Search" class="search-input">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                </ul>
+                
+            </nav>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Title Section -->
+        <div class="tit fade-in">
+            <p class="titlep">
+                VIRTUAL TRIAL ROOM
+            </p>
+        </div>
+
+        <!-- Form Section -->
+        <form id="tryOnForm" class="frm fade-in">
+            <div class="image-row">
+                <div class="image-container person-image" id="personPreview">
+                    <i class="fas fa-user icon" id="personIcon"></i>
+                    <p class="samtext">Person Image</p>
+                    <input type="file" id="personUpload" name="human_image">
+                    <label for="personUpload" class="upload-label">Upload</label>
+                </div>
+                
+                <div class="image-container cloth-image" id="clothPreview">
+                    <i class="fas fa-tshirt icon" id="clothIcon"></i>
+                    <p class="samtext">Cloth Image</p>
+                    <input type="file" id="clothUpload" name="cloth_image">
+                    <label for="clothUpload" class="upload-label">Upload</label>
+                </div>
+        
+                <!-- <div class="image-container mask-image" id="maskPreview"> -->
+                    <!-- <i class="fas fa-mask icon"></i> -->
+                    <!-- <p class="samtext">Mask Image</p>
+                </div> -->
+            </div>
+            <!-- <div class="result-container">
+                <button type="submit" class="start-btn">Start Virtual Try-On</button>
+                <div class="image-container result-image" id="resultPreview">
+                    <p class="samtext">Result Image</p>
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-bar-fill" id="progressBarFill"></div>
+                    </div>
+                </div>
+            </div> -->
+            <!-- Add this script to your <head> -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/ldrs/dist/auto/newtonsCradle.js"></script>
+
+<!-- Add this inside the result-container -->
+<!-- <div class="result-container">
+    <button type="submit" class="start-btn">Start Virtual Try-On</button>
+    <div class="image-container result-image" id="resultPreview">
+        <div class="saveimage">
+            Download
+        </div>
+        <p class="samtext">Result Image</p>
+        <div id="timer" class="timer">
+            
+            <l-newtons-cradle id="newtonsCradle" size="78" speed="1.4" color="black"></l-newtons-cradle>
+            <br>0.0s</div>
+    </div>
+</div> -->
+<div class="result-container">
+    <button type="submit" class="start-btn">Start Virtual Try-On</button>
+    <div class="image-container result-image" id="resultPreview">
+        <div class="saveimage">
+            <button id="downloadBtn" class="download-btn" style="display: none;">Download</button>
+        </div>
+        <p class="samtext">Result Image</p>
+        <!-- Timer and Newton's Cradle -->
+        <div id="timer" class="timer">
+            <l-newtons-cradle id="newtonsCradle" size="78" speed="1.4" color="black"></l-newtons-cradle>
+            <br>0.0s</div>
+    </div>
+</div>
+
+</form>
+
+        <!-- Footer -->
+        <div class="footer fade-in">
+            <p>© 2025 ALBEDO. All rights reserved. | Designed with ❤️ by ALBEDO Team</p>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        Processing... Please wait.
+    </div>
+
+
+<script>
+    document.getElementById('tryOnForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const loadingScreen = document.getElementById('loadingScreen');
+    const resultContainer = document.getElementById('resultPreview');
+    const timerElement = document.getElementById('timer');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    // Show loading screen and timer
+    loadingScreen.style.display = 'flex';
+    timerElement.style.display = 'block';
+
+    // Timer logic
+    let startTime = Date.now();
+    let timerInterval = setInterval(() => {
+        const elapsedTime = ((Date.now() - startTime) / 1000).toFixed(1); // Time in seconds with 1 decimal
+        timerElement.textContent = `${elapsedTime}s/61.1s`;
+    }, 100); // Update every 100ms
+
+    const formData = new FormData(this);
+
+    fetch('/process', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        clearInterval(timerInterval); // Stop the timer
+        loadingScreen.style.display = 'none';
+        timerElement.style.display = 'none'; // Hide the timer
+
+        // Display the result image
+        resultContainer.style.backgroundImage = `url(${data.image.url})`;
+        resultContainer.style.backgroundSize = 'cover';
+        resultContainer.style.backgroundPosition = 'center';
+        resultContainer.querySelector('.samtext').style.display = 'none';
+
+        // Show the download button
+        downloadBtn.style.display = 'block';
+    })
+    .catch(error => {
+        clearInterval(timerInterval); // Stop the timer
+        loadingScreen.style.display = 'none';
+        timerElement.style.display = 'none'; // Hide the timer
+        console.error('Error:', error);
+    });
+});
+
+// Download functionality
+document.getElementById('downloadBtn').addEventListener('click', function() {
+    const resultContainer = document.getElementById('resultPreview');
+    const imageUrl = resultContainer.style.backgroundImage.slice(4, -1).replace(/["']/g, "");
+
+    if (imageUrl) {
+        fetch(imageUrl)
+            .then(response => response.blob())
+            .then(blob => {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'virtual-try-on-result.png'; // Customize the filename here
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            })
+            .catch(error => console.error('Error downloading image:', error));
+    } else {
+        alert('No image available to download.');
+    }
+});
+
+function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const themeIcon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+    
+        // Image Preview
+        function readURL(input, previewContainer, textElement, iconElement) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const container = document.getElementById(previewContainer);
+                    container.style.backgroundImage = `url(${e.target.result})`;
+                    container.style.backgroundSize = 'cover';
+                    container.style.backgroundPosition = 'center';
+                    if (textElement) textElement.style.display = 'none';
+                    if (iconElement) iconElement.style.display = 'none'; // Hide the icon
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    
+        document.getElementById("personUpload").addEventListener("change", function() {
+            readURL(this, "personPreview", document.querySelector('.person-image .samtext'), document.getElementById('personIcon'));
+        });
+    
+        document.getElementById("clothUpload").addEventListener("change", function() {
+            readURL(this, "clothPreview", document.querySelector('.cloth-image .samtext'), document.getElementById('clothIcon'));
+        });
+    
+        // Form Submission
+        document.getElementById('tryOnForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+    
+            const loadingScreen = document.getElementById('loadingScreen');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const resultContainer = document.getElementById('resultPreview');
+            const maskContainer = document.getElementById('maskPreview');
+    
+            // Show loading screen
+            loadingScreen.style.display = 'flex';
+    
+            // Reset progress bar
+            progressBarFill.style.width = '0%';
+    
+            // Simulate progress bar filling over 30 seconds
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100
+                ) {
+                    clearInterval(interval);
+                    progressBarFill.style.display = 'none';
+                    
+                } else {
+                    width += 1;
+                    progressBarFill.style.width = `${width}%`;
+                }
+            }, 300); // 300ms * 100 = 30 seconds
+    
+            const formData = new FormData(this);
+    
+            fetch('/process', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                clearInterval(interval); // Stop the progress bar
+                loadingScreen.style.display = 'none';
+    
+                // Display the result image
+                resultContainer.style.backgroundImage = `url(${data.image.url})`;
+                resultContainer.style.backgroundSize = 'cover';
+                resultContainer.style.backgroundPosition = 'center';
+                resultContainer.querySelector('.samtext').style.display = 'none';
+    
+                // Display the mask image
+                maskContainer.style.backgroundImage = `url(${data.mask.url})`;
+                maskContainer.style.backgroundSize = 'cover';
+                maskContainer.style.backgroundPosition = 'center';
+                maskContainer.querySelector('.samtext').style.display = 'none';
+            })
+            .catch(error => {
+                clearInterval(interval); // Stop the progress bar
+                loadingScreen.style.display = 'none';
+                console.error('Error:', error);
+            });
+        });
+    
+        // Drag and Drop Feature
+        function handleDragOver(event) {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'copy';
+        }
+    
+        function handleDrop(event, inputId, previewContainer, textElement, iconElement) {
+            event.preventDefault();
+            const files = event.dataTransfer.files;
+            if (files.length > 0) {
+                const input = document.getElementById(inputId);
+                input.files = files;
+                readURL(input, previewContainer, textElement, iconElement);
+            }
+        }
+    
+        const personContainer = document.getElementById('personPreview');
+        const clothContainer = document.getElementById('clothPreview');
+    
+        personContainer.addEventListener('dragover', handleDragOver);
+        personContainer.addEventListener('drop', (event) => handleDrop(event, 'personUpload', 'personPreview', document.querySelector('.person-image .samtext'), document.getElementById('personIcon')));
+    
+        clothContainer.addEventListener('dragover', handleDragOver);
+        clothContainer.addEventListener('drop', (event) => handleDrop(event, 'clothUpload', 'clothPreview', document.querySelector('.cloth-image .samtext'), document.getElementById('clothIcon')));
+    
+//         function loadTryOnImage() {
+//     const tryOnImage = localStorage.getItem('tryOnImage');
+//     if (tryOnImage) {
+//         const clothContainer = document.getElementById('clothPreview');
+//         const clothText = document.querySelector('.cloth-image .samtext');
+//         const clothIcon = document.getElementById('clothIcon');
+
+//         // Set the background image of the cloth container
+//         clothContainer.style.backgroundImage = `url(${tryOnImage})`;
+//         clothContainer.style.backgroundSize = 'cover';
+//         clothContainer.style.backgroundPosition = 'center';
+
+//         // Hide the text and icon
+//         if (clothText) clothText.style.display = 'none';
+//         if (clothIcon) clothIcon.style.display = 'none';
+
+//         // Clear the localStorage item after loading the image
+//         localStorage.removeItem('tryOnImage');
+//     }
+// }
+
+// // Call the function when the page loads
+// window.addEventListener('load', loadTryOnImage);
+async function loadTryOnImage() {
+    const tryOnImage = localStorage.getItem('tryOnImage');
+    if (tryOnImage) {
+        const clothContainer = document.getElementById('clothPreview');
+        const clothText = document.querySelector('.cloth-image .samtext');
+        const clothIcon = document.getElementById('clothIcon');
+
+        // Set the background image of the cloth container
+        clothContainer.style.backgroundImage = `url(${tryOnImage})`;
+        clothContainer.style.backgroundSize = 'cover';
+        clothContainer.style.backgroundPosition = 'center';
+
+        // Hide the text and icon
+        if (clothText) clothText.style.display = 'none';
+        if (clothIcon) clothIcon.style.display = 'none';
+
+        // Convert the image URL to a File object
+        const response = await fetch(tryOnImage);
+        const blob = await response.blob();
+        const file = new File([blob], 'try-on-image.jpg', { type: blob.type });
+
+        // Assign the File object to the input
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        const clothUpload = document.getElementById('clothUpload');
+        clothUpload.files = dataTransfer.files;
+
+        // Clear the localStorage item after loading the image
+        localStorage.removeItem('tryOnImage');
+    }
+}
+
+// Call the function when the page loads
+window.addEventListener('load', loadTryOnImage);
+</script>
+ 
+
+</body>
+</html>
+
+
+<!-- 
+<script>
+    
+function toggleTheme() {
+    document.body.classList.toggle('dark-theme');
+    const themeIcon = document.querySelector('.theme-toggle i');
+    if (document.body.classList.contains('dark-theme')) {
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+    } else {
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+    }
+}
+
+// Image Preview Function
+function readURL(input, previewContainer, textElement, iconElement) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const container = document.getElementById(previewContainer);
+            container.style.backgroundImage = `url(${e.target.result})`;
+            container.style.backgroundSize = 'cover';
+            container.style.backgroundPosition = 'center';
+            if (textElement) textElement.style.display = 'none';
+            if (iconElement) iconElement.style.display = 'none'; // Hide the icon
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+// Attach event listeners for image upload
+document.getElementById("personUpload").addEventListener("change", function() {
+    readURL(this, "personPreview", document.querySelector('.person-image .samtext'), document.getElementById('personIcon'));
+});
+
+document.getElementById("clothUpload").addEventListener("change", function() {
+    readURL(this, "clothPreview", document.querySelector('.cloth-image .samtext'), document.getElementById('clothIcon'));
+});
+
+// Form Submission
+document.getElementById('tryOnForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const loadingScreen = document.getElementById('loadingScreen');
+    const resultContainer = document.getElementById('resultPreview');
+    const timerElement = document.getElementById('timer');
+
+    // Show loading screen and timer
+    loadingScreen.style.display = 'flex';
+    timerElement.style.display = 'block';
+
+    // Timer logic
+    let startTime = Date.now();
+    let timerInterval = setInterval(() => {
+        const elapsedTime = ((Date.now() - startTime) / 1000).toFixed(1); // Time in seconds with 1 decimal
+        timerElement.textContent = `${elapsedTime}s/61.1s`;
+    }, 100); // Update ever
+    // y 100ms
+
+    const formData = new FormData(this);
+
+    fetch('/process', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        clearInterval(timerInterval); // Stop the timer
+        loadingScreen.style.display = 'none';
+        timerElement.style.display = 'none'; // Hide the timer
+
+        // Display the result image
+        resultContainer.style.backgroundImage = `url(${data.image.url})`;
+        resultContainer.style.backgroundSize = 'cover';
+        resultContainer.style.backgroundPosition = 'center';
+        resultContainer.querySelector('.samtext').style.display = 'none';
+    })
+    .catch(error => {
+        clearInterval(timerInterval); // Stop the timer
+        loadingScreen.style.display = 'none';
+        timerElement.style.display = 'none'; // Hide the timer
+        console.error('Error:', error);
+    });
+});
+
+// Drag and Drop Feature
+function handleDragOver(event) {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+}
+
+function handleDrop(event, inputId, previewContainer, textElement, iconElement) {
+    event.preventDefault();
+    const files = event.dataTransfer.files;
+    if (files.length > 0) {
+        const input = document.getElementById(inputId);
+        input.files = files;
+        readURL(input, previewContainer, textElement, iconElement);
+    }
+}
+
+const personContainer = document.getElementById('personPreview');
+const clothContainer = document.getElementById('clothPreview');
+
+personContainer.addEventListener('dragover', handleDragOver);
+personContainer.addEventListener('drop', (event) => handleDrop(event, 'personUpload', 'personPreview', document.querySelector('.person-image .samtext'), document.getElementById('personIcon')));
+
+clothContainer.addEventListener('dragover', handleDragOver);
+clothContainer.addEventListener('drop', (event) => handleDrop(event, 'clothUpload', 'clothPreview', document.querySelector('.cloth-image .samtext'), document.getElementById('clothIcon')));
+</script>
+ -->
+
+<!--     
+   <script>
+        // Theme Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const themeIcon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+    
+        // Image Preview
+        function readURL(input, previewContainer, textElement, iconElement) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const container = document.getElementById(previewContainer);
+                    container.style.backgroundImage = `url(${e.target.result})`;
+                    container.style.backgroundSize = 'cover';
+                    container.style.backgroundPosition = 'center';
+                    if (textElement) textElement.style.display = 'none';
+                    if (iconElement) iconElement.style.display = 'none'; // Hide the icon
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    
+        document.getElementById("personUpload").addEventListener("change", function() {
+            readURL(this, "personPreview", document.querySelector('.person-image .samtext'), document.getElementById('personIcon'));
+        });
+    
+        document.getElementById("clothUpload").addEventListener("change", function() {
+            readURL(this, "clothPreview", document.querySelector('.cloth-image .samtext'), document.getElementById('clothIcon'));
+        });
+    
+        // Form Submission
+        document.getElementById('tryOnForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+    
+            const loadingScreen = document.getElementById('loadingScreen');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const resultContainer = document.getElementById('resultPreview');
+            const maskContainer = document.getElementById('maskPreview');
+    
+            // Show loading screen
+            loadingScreen.style.display = 'flex';
+    
+            // Reset progress bar
+            progressBarFill.style.width = '0%';
+    
+            // Simulate progress bar filling over 30 seconds
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100
+                ) {
+                    clearInterval(interval);
+                    progressBarFill.style.display = 'none';
+                    
+                } else {
+                    width += 1;
+                    progressBarFill.style.width = `${width}%`;
+                }
+            }, 300); // 300ms * 100 = 30 seconds
+    
+            const formData = new FormData(this);
+    
+            fetch('/process', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                clearInterval(interval); // Stop the progress bar
+                loadingScreen.style.display = 'none';
+    
+                // Display the result image
+                resultContainer.style.backgroundImage = `url(${data.image.url})`;
+                resultContainer.style.backgroundSize = 'cover';
+                resultContainer.style.backgroundPosition = 'center';
+                resultContainer.querySelector('.samtext').style.display = 'none';
+    
+                // Display the mask image
+                maskContainer.style.backgroundImage = `url(${data.mask.url})`;
+                maskContainer.style.backgroundSize = 'cover';
+                maskContainer.style.backgroundPosition = 'center';
+                maskContainer.querySelector('.samtext').style.display = 'none';
+            })
+            .catch(error => {
+                clearInterval(interval); // Stop the progress bar
+                loadingScreen.style.display = 'none';
+                console.error('Error:', error);
+            });
+        });
+    
+        // Drag and Drop Feature
+        function handleDragOver(event) {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'copy';
+        }
+    
+        function handleDrop(event, inputId, previewContainer, textElement, iconElement) {
+            event.preventDefault();
+            const files = event.dataTransfer.files;
+            if (files.length > 0) {
+                const input = document.getElementById(inputId);
+                input.files = files;
+                readURL(input, previewContainer, textElement, iconElement);
+            }
+        }
+    
+        const personContainer = document.getElementById('personPreview');
+        const clothContainer = document.getElementById('clothPreview');
+    
+        personContainer.addEventListener('dragover', handleDragOver);
+        personContainer.addEventListener('drop', (event) => handleDrop(event, 'personUpload', 'personPreview', document.querySelector('.person-image .samtext'), document.getElementById('personIcon')));
+    
+        clothContainer.addEventListener('dragover', handleDragOver);
+        clothContainer.addEventListener('drop', (event) => handleDrop(event, 'clothUpload', 'clothPreview', document.querySelector('.cloth-image .samtext'), document.getElementById('clothIcon')));
+    </script> -->
+<!-- <script>
+    document.getElementById('tryOnForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const loadingScreen = document.getElementById('loadingScreen');
+    const resultContainer = document.getElementById('resultPreview');
+    const timerElement = document.getElementById('timer');
+
+    // Show loading screen and timer
+    loadingScreen.style.display = 'flex';
+    timerElement.style.display = 'block';
+
+    // Timer logic
+    let startTime = Date.now();
+    let timerInterval = setInterval(() => {
+        const elapsedTime = ((Date.now() - startTime) / 1000).toFixed(1); // Time in seconds with 1 decimal
+        timerElement.textContent = `${elapsedTime}s/50.1s`;
+    }, 100); // Update every 100ms
+
+    const formData = new FormData(this);
+
+    fetch('/process', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        clearInterval(timerInterval); // Stop the timer
+        loadingScreen.style.display = 'none';
+        timerElement.style.display = 'none'; // Hide the timer
+
+        // Display the result image
+        resultContainer.style.backgroundImage = `url(${data.image.url})`;
+        resultContainer.style.backgroundSize = 'cover';
+        resultContainer.style.backgroundPosition = 'center';
+        resultContainer.querySelector('.samtext').style.display = 'none';
+    })
+    .catch(error => {
+        clearInterval(timerInterval); // Stop the timer
+        loadingScreen.style.display = 'none';
+        timerElement.style.display = 'none'; // Hide the timer
+        console.error('Error:', error);
+    });
+});
+</script> -->

@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALBEDO - Modern Fashion Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+    <style>/* Reset and Base Styles */
+        :root {
+            --primary: #1a1a1a;
+            --primary-light: #2a2a2a;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e5e5e5;
+            --background: #ffffff;
+            --accent: #ff4444;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            color:  inherit;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* Header Styles */
+        .header {
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .header-main {
+            height: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--primary);
+            letter-spacing: -0.05em;
+        }
+        
+        .main-nav {
+            display: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .search-container {
+            position: relative;
+            display: none;
+        }
+        
+        .search-input {
+            padding: 0.5rem 2rem 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            width: 200px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .cart-button {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.125rem 0.375rem;
+            border-radius: 1rem;
+        }
+        
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            padding: 0.5rem 0;
+            border-top: 1px solid var(--border);
+            gap: 2rem;
+        }
+        
+        .category-link {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        /* Mobile Menu */
+        .menu-toggle {
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--background);
+            padding: 2rem;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .mobile-nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 1.125rem;
+            font-weight: 500;
+            padding: 0.5rem 0;
+        }
+        
+        /* Shop Grid Layout */
+        .shop-grid {
+            display: grid;
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+        
+        /* Filters */
+        .filters {
+            display: none;
+        }
+        
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+        
+        .filter-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        
+        /* Products Section */
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .products-count {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+        
+        .sort-select,
+        .price-select {
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        /* Product Card */
+        .product-card {
+            position: relative;
+        }
+        
+        .product-image-container {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            background: #f5f5f5;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .bestseller-badge {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+        
+        .favorite-button {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .product-info {
+            padding: 1rem 0;
+        }
+        
+        .product-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .current-price {
+            font-weight: 600;
+        }
+        
+        .original-price {
+            color: var(--text-light);
+            text-decoration: line-through;
+            font-size: 0.875rem;
+        }
+        
+        .discount {
+            color: var(--accent);
+            font-size: 0.875rem;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover .add-to-cart {
+            opacity: 1;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .pagination-button {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            background: var(--background);
+            cursor: pointer;
+        }
+        
+        .pagination-button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 1000;
+        }
+        
+        .toast {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px var(--shadow);
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+        
+            .main-nav {
+                display: flex;
+                gap: 1rem;
+            }
+        
+            .search-container {
+                display: block;
+            }
+        
+            .shop-grid {
+                grid-template-columns: 250px 1fr;
+            }
+        
+            .filters {
+                display: block;
+            }
+        
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }</style>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-main">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+                <a href="/" class="logo">ALBEDO</a>
+
+                <nav class="main-nav">
+                    <a href="{{ url_for('mainPage')}}">Dashboard</a>
+                    <a href="{{ url_for('shopPage')}}">Shop</a>
+                    <a href="{{ url_for('albedoPage')}}">Albedo</a>
+                    <a href="{{ url_for('blogPage')}}">Usage</a>
+                    <a href="{{ url_for('styleAi')}}">StyleAi</a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="search-container">
+                        <input type="search" placeholder="Search" class="search-input">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <button class="cart-button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="category-nav">
+                <a href="/shop/mens" class="category-link">Mens</a>
+                <a href="/shop/womens" class="category-link">Womens</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <nav class="mobile-nav">
+            <li><a href="{{ url_for('mainPage')}}">Dashboard</a></li>
+                    <li><a href="{{ url_for('albedoPage')}}">Shop your Style</a></li>
+                    <li><a href="{{ url_for('albedoPage')}}">Albedo</a></li>
+                    <li><a href="{{ url_for('usagePage')}}">Usage</a></li>
+                    <li><a href="{{ url_for('blogPage')}}">Blog</a></li>
+                    <li><input type="text" name="search" id="search" placeholder="Find your outfit!"></li>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="shop-grid">
+                <!-- Filters Sidebar -->
+                <aside class="filters">
+                    <div class="filter-section">
+                        <h3 class="filter-title">Categories</h3>
+                        <div class="filter-options">
+                            <label class="checkbox-label">
+                                <input type="radio" name="category" value="all" checked>
+                                All Categories
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="radio" name="category" value="mens">
+                                Mens
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="radio" name="category" value="womens">
+                                Womens
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3 class="filter-title">Price Range</h3>
+                        <select class="price-select" id="priceRange">
+                            <option value="all">All Prices</option>
+                            <option value="0-500">Under Rs. 500</option>
+                            <option value="500-1000">Rs. 500 - Rs. 1000</option>
+                            <option value="1000-2000">Rs. 1000 - Rs. 2000</option>
+                            <option value="2000-99999">Over Rs. 2000</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-section">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="bestsellersOnly">
+                            Show only bestsellers
+                        </label>
+                    </div>
+                </aside>
+
+                <!-- Products Section -->
+                <section class="products-section">
+                    <div class="products-header">
+                        <p class="products-count" id="productsCount">
+                            Showing 1-8 of 24 products
+                        </p>
+                        <select class="sort-select" id="sortBy">
+                            <option value="featured">Featured</option>
+                            <option value="newest">Newest</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                        </select>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be inserted here by JavaScript -->
+                    </div>
+
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be inserted here by JavaScript -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+
+        // Mock product data
+const products = Array.from({ length: 24 }, (_, i) => ({
+    id: `product-${i + 1}`,
+    name: "Product name",
+    price: 899,
+    originalPrice: 1299,
+    image: "https://i.ibb.co/yFF8St8D/cloth-605e1e8b70074364ba36afbc4084e87f.jpg",
+    isBestseller: i < 8,
+    category: i % 2 === 0 ? 'mens' : 'womens'
+}));
+
+// State management
+let state = {
+    currentPage: 1,
+    itemsPerPage: 8,
+    category: 'all',
+    priceRange: 'all',
+    sortBy: 'featured',
+    bestsellersOnly: false,
+    cartCount: 0,
+    favorites: new Set()
+};
+
+// DOM Elements
+const productsGrid = document.getElementById('productsGrid');
+const pagination = document.getElementById('pagination');
+const cartCount = document.getElementById('cartCount');
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const toastContainer = document.getElementById('toastContainer');
+
+// Event Listeners
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize the page
+    renderProducts();
+    
+    // Filter event listeners
+    document.querySelectorAll('input[name="category"]').forEach(input => {
+        input.addEventListener('change', (e) => {
+            state.category = e.target.value;
+            state.currentPage = 1;
+            renderProducts();
+        });
+    });
+
+    document.getElementById('priceRange').addEventListener('change', (e) => {
+        state.priceRange = e.target.value;
+        state.currentPage = 1;
+        renderProducts();
+    });
+
+    document.getElementById('bestsellersOnly').addEventListener('change', (e) => {
+        state.bestsellersOnly = e.target.checked;
+        state.currentPage = 1;
+        renderProducts();
+    });
+
+    document.getElementById('sortBy').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+    });
+
+    // Mobile menu toggle
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+    });
+});
+
+// Filter and sort products
+function getFilteredProducts() {
+    let filtered = [...products];
+
+    // Apply category filter
+    if (state.category !== 'all') {
+        filtered = filtered.filter(p => p.category === state.category);
+    }
+
+    // Apply bestsellers filter
+    if (state.bestsellersOnly) {
+        filtered = filtered.filter(p => p.isBestseller);
+    }
+
+    // Apply price range filter
+    if (state.priceRange !== 'all') {
+        const [min, max] = state.priceRange.split('-').map(Number);
+        filtered = filtered.filter(p => p.price >= min && p.price <= max);
+    }
+
+    // Apply sorting
+    switch (state.sortBy) {
+        case 'price-asc':
+            filtered.sort((a, b) => a.price - b.price);
+            break;
+        case 'price-desc':
+            filtered.sort((a, b) => b.price - a.price);
+            break;
+        case 'newest':
+            filtered.sort((a, b) => b.id.localeCompare(a.id));
+            break;
+    }
+
+    return filtered;
+}
+
+// Render products
+function renderProducts() {
+    const filtered = getFilteredProducts();
+    const startIndex = (state.currentPage - 1) * state.itemsPerPage;
+    const endIndex = startIndex + state.itemsPerPage;
+    const paginatedProducts = filtered.slice(startIndex, endIndex);
+
+    // Update products count
+    document.getElementById('productsCount').textContent = 
+        `Showing ${startIndex + 1}-${Math.min(endIndex, filtered.length)} of ${filtered.length} products`;
+
+    // Render product cards
+    productsGrid.innerHTML = paginatedProducts.map(product => `
+        <div class="product-card" onclick="goToProduct(this)" data-product-id="${product.id}" data-product-image="${product.image}">
+            <div class="product-image-container">
+                <img src="${product.image}" alt="${product.name}" class="product-image">
+                ${product.isBestseller ? '<span class="bestseller-badge">Bestseller</span>' : ''}
+                <button class="favorite-button" data-id="${product.id}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="${state.favorites.has(product.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">${product.name}</h3>
+                <div class="product-price">
+                    <span class="current-price">Rs. ${product.price}</span>
+                    <span class="original-price">Rs. ${product.originalPrice}</span>
+                    <span class="discount">${Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% off</span>
+                </div>
+            </div>
+            <button class="add-to-cart" data-id="${product.id}">Add to Cart</button>
+        </div>
+    `).join('');
+
+    // Render pagination
+    const totalPages = Math.ceil(filtered.length / state.itemsPerPage);
+    renderPagination(totalPages);
+
+    // Add event listeners to new elements
+    addProductEventListeners();
+}
+
+function goToProduct(card) {
+    const productId = card.dataset.productId;
+    const productImage = card.dataset.productImage;
+    // Store product data
+    localStorage.setItem('selectedProduct', JSON.stringify({
+        id: productId,
+        image: productImage
+    }));
+    // Navigate to product page
+    window.location.href = `/product`;
+}
+
+// Render pagination
+function renderPagination(totalPages) {
+    if (totalPages <= 1) {
+        pagination.innerHTML = '';
+        return;
+    }
+
+    pagination.innerHTML = `
+        <button class="pagination-button" data-page="prev">&lt;</button>
+        ${Array.from({ length: totalPages }, (_, i) => `
+            <button class="pagination-button ${state.currentPage === i + 1 ? 'active' : ''}" data-page="${i + 1}">
+                ${i + 1}
+            </button>
+        `).join('')}
+        <button class="pagination-button" data-page="next">&gt;</button>
+    `;
+
+    pagination.addEventListener('click', (e) => {
+        if (e.target.classList.contains('pagination-button')) {
+            const page = e.target.dataset.page;
+            if (page === 'prev') {
+                state.currentPage = Math.max(1, state.currentPage - 1);
+            } else if (page === 'next') {
+                state.currentPage = Math.min(totalPages, state.currentPage + 1);
+            } else {
+                state.currentPage = parseInt(page);
+            }
+            renderProducts();
+        }
+    });
+}
+
+// Add event listeners to product cards
+function addProductEventListeners() {
+    // Add to cart buttons
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            state.cartCount++;
+            cartCount.textContent = state.cartCount;
+            showToast('Product added to cart');
+        });
+    });
+
+    // Favorite buttons
+    document.querySelectorAll('.favorite-button').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const productId = button.dataset.id;
+            if (state.favorites.has(productId)) {
+                state.favorites.delete(productId);
+                showToast('Removed from wishlist');
+            } else {
+                state.favorites.add(productId);
+                showToast('Added to wishlist');
+            }
+            renderProducts();
+        });
+    });
+}
+
+// Toast notification
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+    </script>
+</body>
+</html>
